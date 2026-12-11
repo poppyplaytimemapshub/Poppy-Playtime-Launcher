@@ -97,7 +97,7 @@ LauncherProject/
 ## Credits and Intellectual Property
 
 - **Zyronixs** — fan project recreation and project development.
-- **Jstici** — thanks for support and feedback.
+- **Jstici** — thanks for support and Materials.
 - **MOB Entertainment** — creator and rights holder of Poppy Playtime and its original characters, branding, artwork, textures, and other game assets used or referenced by this fan project.
 
 Poppy Playtime and associated intellectual property belong to MOB Entertainment. MOB Entertainment is credited as the original source of its material and is not affiliated with this project. Crediting the rights holder does not grant permission to redistribute its assets. Check that you have permission to publish any game-derived assets before making a public release.
