@@ -1,6 +1,6 @@
 # Poppy Playtime Launcher Recreation
 
-An **unofficial, fan-made recreation** of the Poppy Playtime launcher interface, built with Unreal Engine 5.1. The project is intended as a beginner-friendly Unreal Engine example and includes a small C++ Blueprint node for locating and launching an executable.
+An **unofficial, fan-made recreation** of the Poppy Playtime launcher interface, built with Unreal Engine 5.1. The project is intended as a beginner-friendly Unreal Engine example and includes a small C++ Blueprint node for locating and launching an executable and dont forget to change Mobs logo to your own studio Logo.
 
 > This project was not created, published, sponsored, or endorsed by MOB Entertainment. It is not an official Poppy Playtime product.
 
