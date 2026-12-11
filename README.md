@@ -1,73 +1,119 @@
-# Poppy Playtime Launcher Recreation (Unreal Engine 5)
+# Poppy Playtime Launcher Recreation
 
-A clean, beginner-friendly **Unreal Engine 5** recreation of the official *Poppy Playtime* launcher. Built with a lightweight C++ backend and Blueprint integration, this project includes a ready-to-use launcher widget (`UW_LauncherScreen`) that lets you easily launch external `.exe` files directly from your UI.
+An **unofficial, fan-made recreation** of the Poppy Playtime launcher interface, built with Unreal Engine 5.1. The project is intended as a beginner-friendly Unreal Engine example and includes a small C++ Blueprint node for locating and launching an executable.
 
-> **Disclaimer:** This is an unofficial fan-made recreation and is **not** developed, endorsed, or affiliated with **Mob Entertainment**. All original UI textures, sounds, and visual assets belong to Mob Entertainment.
+> This project was not created, published, sponsored, or endorsed by MOB Entertainment. It is not an official Poppy Playtime product.
 
----
+## Features
 
-## ✨ Features
+- Recreated launcher-style interface built with Unreal Motion Graphics (UMG).
+- A working example widget at `Content/Widgets/UW_LauncherScreen` and a `MainMenu` map.
+- VHS-style UI materials and chapter artwork included in the project content.
+- A Blueprint-callable C++ function named **`ChapterSelect`**. Give it an executable name or path, then use its Boolean return value to decide what the Blueprint should do next.
+- `GenerateProjectFiles.bat` for generating Visual Studio project files on PCs where the Unreal context-menu command is unavailable.
 
-* **Ready-to-Use Launcher Widget (`UW_LauncherScreen`):** Comes with a complete, pre-built UMG launcher screen that is ready to use out of the box.
-* **Authentic UI Recreation:** Recreates the look and feel of the *Poppy Playtime* launcher using original assets and textures.
-* **Plug & Play Blueprint Node:** Launch any external `.exe` on the user's system using a single custom Blueprint node—no complex setup required.
-* **Automatic Executable Search:** Simply enter the target `.exe` file name (e.g., `Poppy_Playtime.exe`), and the underlying C++ logic automatically locates and launches it on the PC.
-* **Beginner-Friendly & Easy to Use:** Designed to be intuitive for newcomers to Unreal Engine, with pre-configured examples showing how the widget buttons and C++ Blueprint nodes connect.
-* **One-Click Project Setup:** Includes a `GenerateProjectFiles.bat` helper script for users whose Windows context menu is missing the *"Generate Visual Studio project files"* option.
+## Requirements
 
----
+- Windows 10 or Windows 11.
+- Unreal Engine **5.1**.
+- Visual Studio 2022 with the **Desktop development with C++** workload and a Windows SDK installed.
 
-## 📋 Prerequisites
+The project is configured for UE 5.1. Opening it in a different Unreal Engine version may require regenerating project files and rebuilding the C++ targets.
 
-Before getting started, make sure you have the following installed:
-* **Unreal Engine 5** (matching the version specified in `LauncherProject.uproject`)
-* **Visual Studio 2022** with the **Game development with C++** workload installed (required to compile the C++ source code)
+## Getting Started
 
----
+### 1. Get the project files
 
-## 🚀 Installation & Setup
+Download or clone this repository, then keep the project structure intact. The `.uproject` file and `GenerateProjectFiles.bat` should remain in the project root.
 
-Because this repository excludes generated cache and binary files to keep the download lightweight, you will need to generate the Visual Studio project files and compile the C++ code before opening the project in Unreal Engine:
+### 2. Generate Visual Studio project files
 
-### Step 1: Clone or Download the Repository
-Download this repository as a `.zip` file and extract it, or clone it using Git:
-```bash
-git clone [https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git](https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git)
-Step 2: Generate Visual Studio Project Files
-Right-click on LauncherProject.uproject and select Generate Visual Studio project files.
+If the Unreal Engine context-menu option is available:
 
-(Windows 11 / Missing Context Menu Option): If the option does not appear in your right-click menu, simply double-click the included GenerateProjectFiles.bat file in the root directory. It will automatically detect your installed UE5 version and generate the .sln file for you.
+1. Right-click `LauncherProject.uproject` in File Explorer.
+2. Select **Generate Visual Studio project files**.
+3. Wait for UnrealBuildTool to finish.
 
-Step 3: Compile the C++ Code
-Open the newly generated LauncherProject.sln in Visual Studio.
+If that option is missing, double-click **`GenerateProjectFiles.bat`** in the project root. The script reads the engine association from the `.uproject` file, looks up the Unreal Engine installation, and asks UnrealBuildTool to generate the solution. Make sure UE 5.1 is installed and registered on your PC.
 
-Set the Solution Configuration to Development Editor and the platform to Win64.
+After generation, the project root should contain `LauncherProject.sln`.
 
-Press Ctrl + Shift + B (or right-click the project in the Solution Explorer and select Build) to compile the C++ code.
+### 3. Compile the C++ code
 
-Once the build succeeds, you can launch LauncherProject.uproject directly or press F5 in Visual Studio.
+The Blueprint node is implemented in C++, so compile the project before opening or using it:
 
-🛠️ How to Use
-The project already includes a finished launcher widget called UW_LauncherScreen, which you should use as your main launcher UI:
+1. Open `LauncherProject.sln` in Visual Studio 2022.
+2. Select **Development Editor** as the configuration and **Win64** as the platform.
+3. Build the `LauncherProjectEditor` target (or build the solution).
+4. When the build succeeds, open `LauncherProject.uproject` in Unreal Engine 5.1.
 
-Locate and open UW_LauncherScreen in the Content folder (Widget Blueprint).
+If Unreal asks to rebuild the project modules, choose **Yes**. After changing C++ files, regenerate project files if needed and compile again.
 
-Inside the Graph tab, inspect or customize the button events—such as a button's On Clicked event—which are already set up as examples.
+To build the standalone game target instead of the editor target, select the `LauncherProject` target with the **Development / Win64** configuration.
 
-Connect the event's execution pin to the custom C++ Blueprint node (from ChaptersSelect).
+### 4. Open the example
 
-Enter the exact name of the executable you want to start (including .exe) into the node's input field.
+Open the `MainMenu` map and inspect `Content/Widgets/UW_LauncherScreen` to see the launcher UI and the example chapter-button setup.
 
-Make sure UW_LauncherScreen is added to the viewport in your Level Blueprint or GameMode, hit Play, and clicking the button will automatically search the PC for the .exe and launch it.
+## Using the `ChapterSelect` Blueprint Node
 
-🤝 Credits & Acknowledgments
-If you use this project or build upon it, please make sure to give proper credit to everyone involved:
+`ChapterSelect` is a regular Blueprint function node with an execution input, an `ExeName` string input, and a Boolean **Return Value**.
 
-Zyronixs – Creator of this Unreal Engine 5 launcher recreation, UW_LauncherScreen, and the C++ executable-finder system.
+1. Open a Widget Blueprint and select a chapter button.
+2. In the button's **OnClicked** event, add the **`ChapterSelect`** node.
+3. Connect the event's execution pin to `ChapterSelect`.
+4. Supply the executable name, such as `MyFanGame.exe`. The `.exe` extension is optional.
+5. Connect **Return Value** to a **Branch** node.
+6. Use **True** for the success path and **False** to display an error or ask the user to check the executable name.
 
-Jstici – Special thanks for support and contributions to the project.
+You can also provide a full path, for example `D:\\FanGames\\MyFanGame\\MyFanGame.exe`. A full path is the most direct option when you already know where the executable is installed. Only launch executables you trust.
 
-Mob Entertainment – Original creators of Poppy Playtime and owners of all original launcher assets, textures, and branding used in this recreation.
+### Search order
 
-⚖️ Legal Notice
-All Poppy Playtime assets, logos, and textures included in this project are the intellectual property of Mob Entertainment. This project is intended strictly for educational, non-commercial, and fan purposes.
+For a bare executable name, the node checks:
+
+1. A previously cached path, if it still exists.
+2. The supplied path or a path relative to the project, then the project's `Executables` folder.
+3. Steam game folders, including additional libraries listed by Steam.
+4. The current user's Documents, Downloads, Videos, Pictures, Music, and Desktop folders.
+5. The Windows `PATH`.
+6. Other connected local fixed, removable, and RAM drives.
+
+The broad drive search runs in parallel and skips Windows protected system-volume and Recycle Bin folders. A successful result is saved in the game's config so later launches of the same executable can use the cached path without searching again. If the executable is not in the earlier search locations, the first full-drive search can take longer. The Boolean return value means Windows accepted the process launch; it does not guarantee that the game finished loading successfully.
+
+## Project Layout
+
+```text
+LauncherProject/
+├── Config/                         Unreal project configuration
+├── Content/                        Maps, widgets, materials, textures, and fonts
+├── Source/LauncherProject/
+│   ├── Public/                      Public C++ headers
+│   └── Private/                     C++ implementations
+├── GenerateProjectFiles.bat        Project-file generation helper
+└── LauncherProject.uproject         Unreal project descriptor
+```
+
+## Credits and Intellectual Property
+
+- **Zyronixs** — fan project recreation and project development.
+- **Jstici** — thanks for support and feedback.
+- **MOB Entertainment** — creator and rights holder of Poppy Playtime and its original characters, branding, artwork, textures, and other game assets used or referenced by this fan project.
+
+Poppy Playtime and associated intellectual property belong to MOB Entertainment. MOB Entertainment is credited as the original source of its material and is not affiliated with this project. Crediting the rights holder does not grant permission to redistribute its assets. Check that you have permission to publish any game-derived assets before making a public release.
+
+No separate license for this repository's original code is included yet. Do not assume that the project code or third-party assets are licensed for reuse unless a license or permission explicitly says so.
+
+## Troubleshooting
+
+**The `Generate Project Files` command is missing**  
+Run `GenerateProjectFiles.bat` from the project root. If it cannot find UnrealBuildTool, check that UE 5.1 is installed and that the engine association in `LauncherProject.uproject` is registered on your PC.
+
+**The project asks to rebuild modules or fails to load C++ classes**  
+Regenerate the Visual Studio files, then build `LauncherProjectEditor` using Visual Studio 2022 and UE 5.1. Confirm that the C++ workload and Windows SDK are installed.
+
+**`ChapterSelect` returns `False`**  
+Check that the spelling matches the executable's filename, that it ends in `.exe` (or is a full path), and that the file is accessible. If several games use the same executable name, pass the full path to select the intended one.
+
+**The first lookup pauses the UI**  
+The node is synchronous because it returns a Boolean directly to a Blueprint Branch. Keep executables in a Steam library or one of the checked user folders, or provide a full path to avoid the broad drive search. Later calls use the saved cache when the path remains valid.
